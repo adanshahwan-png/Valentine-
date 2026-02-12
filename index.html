@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sara 💖</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+  background: linear-gradient(to right, #ff9ecf, #ffcce6);
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 28px;
+  color: white;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: #ff4da6;
+  color: white;
+}
+
+#noBtn {
+  background-color: white;
+  position: absolute;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  color: red;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>سارة... Will you be my Valentine? 💕</h1>
+
+<button id="yesBtn" onclick="celebrate()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveButton()">No 😏</button>
+
+<script>
+function moveButton() {
+  let button = document.getElementById("noBtn");
+  button.style.top = Math.random() * window.innerHeight + "px";
+  button.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function celebrate() {
+  document.body.innerHTML = "<h1 style='color:white'>💗 وافقت 😭💗<br>بحبك يا سارة قد الدنيا 💕</h1>";
+  setInterval(createHeart, 200);
+}
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
